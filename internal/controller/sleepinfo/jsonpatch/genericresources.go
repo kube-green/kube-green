@@ -80,7 +80,7 @@ func (g genericResource) getListOptions(namespace string, target v1alpha1.PatchT
 	labelsToExclude := getLabelsToExclude(excludeRef)
 
 	// Combine fields to include and exclude into a single field selector
-	var fieldSelectors []string
+	fieldSelectors := make([]string, 0, len(fieldsToInclude)+len(fieldsToExclude))
 	fieldSelectors = append(fieldSelectors, fieldsToInclude...)
 	fieldSelectors = append(fieldSelectors, fieldsToExclude...)
 
@@ -93,7 +93,7 @@ func (g genericResource) getListOptions(namespace string, target v1alpha1.PatchT
 	}
 
 	// Combine labels to include and exclude into a single label selector
-	var labelSelectors []string
+	labelSelectors := make([]string, 0, len(labelsToInclude)+len(labelsToExclude))
 	labelSelectors = append(labelSelectors, labelsToInclude...)
 	labelSelectors = append(labelSelectors, labelsToExclude...)
 
@@ -116,7 +116,7 @@ func getFieldToExclude(excludeRef []v1alpha1.FilterRef, target v1alpha1.PatchTar
 		}
 	}
 
-	fieldsSelector := []string{}
+	fieldsSelector := make([]string, 0, len(names))
 	for _, name := range names {
 		fieldsSelector = append(fieldsSelector, fmt.Sprintf("metadata.name!=%s", name))
 	}
@@ -131,7 +131,7 @@ func getFieldToInclude(includeRef []v1alpha1.FilterRef, target v1alpha1.PatchTar
 		}
 	}
 
-	fieldsSelector := []string{}
+	fieldsSelector := make([]string, 0, len(names))
 	for _, name := range names {
 		fieldsSelector = append(fieldsSelector, fmt.Sprintf("metadata.name==%s", name))
 	}

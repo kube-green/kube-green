@@ -176,10 +176,11 @@ func upsertDeployments(t *testing.T, ctx context.Context, c *envconf.Config, upd
 
 		if findDeployByName(d.Items, deploy.GetName()) != nil {
 			deploy.SetManagedFields(nil)
-			require.NoError(t, k8sClient.Patch(ctx, &deploy, client.Apply, &client.PatchOptions{
-				FieldManager: "kube-green-test",
-				Force:        getPtr(true),
-			}))
+			require.NoError(t, k8sClient.Apply(ctx,
+				client.ApplyConfigurationFromUnstructured(&deploy),
+				client.FieldOwner("kube-green-test"),
+				client.ForceOwnership,
+			))
 		} else {
 			err := k8sClient.Create(ctx, &deploy)
 			require.NoError(t, err)
@@ -464,7 +465,7 @@ func isSuspendedCronJob(t *testing.T, cronJob unstructured.Unstructured) bool {
 func assertAllReplicasSetToZero(t *testing.T, actualDeployments []unstructured.Unstructured) {
 	t.Helper()
 
-	allReplicas := []int64{}
+	allReplicas := make([]int64, 0, len(actualDeployments))
 	for _, deployment := range actualDeployments {
 		allReplicas = append(allReplicas, deploymentReplicas(t, deployment))
 	}
@@ -476,10 +477,10 @@ func assertAllReplicasSetToZero(t *testing.T, actualDeployments []unstructured.U
 func assertAllCronJobsSuspended(t *testing.T, actualCronJobs []unstructured.Unstructured) {
 	t.Helper()
 
-	allSuspended := []struct {
+	allSuspended := make([]struct {
 		name    string
 		suspend bool
-	}{}
+	}, 0, len(actualCronJobs))
 	for _, cronJob := range actualCronJobs {
 		allSuspended = append(allSuspended, struct {
 			name    string

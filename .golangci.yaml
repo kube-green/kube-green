@@ -68,10 +68,9 @@ linters:
       - linters:
           - cyclop
           - maintidx
-        path: _test\.go
-      - linters:
           - goconst
-        path: (.+)_test\.go
+          - prealloc
+        path: (.+)_test\.go|^internal\/controller\/sleepinfo\/internal\/mocks\/.*
       - linters:
           - lll
         path: api/*

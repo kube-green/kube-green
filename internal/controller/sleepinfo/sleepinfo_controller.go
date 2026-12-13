@@ -141,6 +141,7 @@ func (r *SleepInfoReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 		if err = r.upsertSecret(ctx, log, now, secretName, req.Namespace, sleepInfo, secret, sleepInfoData, resources); err != nil {
 			logSecret.Error(err, "fails to update secret")
 			return ctrl.Result{
+				//nolint:staticcheck // TODO: remove the Requeue as deprecated, define if set a RequeueAfter or return an error
 				Requeue: true,
 			}, nil
 		}
@@ -169,6 +170,7 @@ func (r *SleepInfoReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 		if err := resources.Sleep(ctx); err != nil {
 			log.Error(err, "fails to handle sleep")
 			return ctrl.Result{
+				//nolint:staticcheck // TODO: remove the Requeue as deprecated, define if set a RequeueAfter or return an error
 				Requeue: true,
 			}, err
 		}
@@ -176,6 +178,7 @@ func (r *SleepInfoReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 		if err := resources.WakeUp(ctx); err != nil {
 			log.Error(err, "fails to handle wake up")
 			return ctrl.Result{
+				//nolint:staticcheck // TODO: remove the Requeue as deprecated, define if set a RequeueAfter or return an error
 				Requeue: true,
 			}, err
 		}
@@ -186,6 +189,7 @@ func (r *SleepInfoReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 	if err = r.upsertSecret(ctx, log, now, secretName, req.Namespace, sleepInfo, secret, sleepInfoData, resources); err != nil {
 		logSecret.Error(err, "fails to update secret")
 		return ctrl.Result{
+			//nolint:staticcheck // TODO: remove the Requeue as deprecated, define if set a RequeueAfter or return an error
 			Requeue: true,
 		}, nil
 	}

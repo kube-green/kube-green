@@ -264,7 +264,3 @@ type SleepInfoList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []SleepInfo `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&SleepInfo{}, &SleepInfoList{})
-}
