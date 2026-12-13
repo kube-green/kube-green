@@ -465,7 +465,7 @@ func isSuspendedCronJob(t *testing.T, cronJob unstructured.Unstructured) bool {
 func assertAllReplicasSetToZero(t *testing.T, actualDeployments []unstructured.Unstructured) {
 	t.Helper()
 
-	allReplicas := []int64{}
+	allReplicas := make([]int64, 0, len(actualDeployments))
 	for _, deployment := range actualDeployments {
 		allReplicas = append(allReplicas, deploymentReplicas(t, deployment))
 	}
@@ -477,10 +477,10 @@ func assertAllReplicasSetToZero(t *testing.T, actualDeployments []unstructured.U
 func assertAllCronJobsSuspended(t *testing.T, actualCronJobs []unstructured.Unstructured) {
 	t.Helper()
 
-	allSuspended := []struct {
+	allSuspended := make([]struct {
 		name    string
 		suspend bool
-	}{}
+	}, 0, len(actualCronJobs))
 	for _, cronJob := range actualCronJobs {
 		allSuspended = append(allSuspended, struct {
 			name    string

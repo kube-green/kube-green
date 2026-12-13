@@ -32,7 +32,7 @@ jobs:
       - name: Go get dependencies
         run: go mod download
       - name: Run lint
-        run: make lint
+        run: make check
       - name: Run tests with coverage
         run: make ci-coverage
       - name: Vet and Build

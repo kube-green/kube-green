@@ -269,15 +269,15 @@ GORELEASER ?= $(LOCALBIN)/goreleaser
 GOVULNCHECK ?= go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION)
 
 ## Tool Versions
-KUSTOMIZE_VERSION ?= v5.7.1
-HELM_DOCS_VERSION ?= v1.14.2
-CONTROLLER_TOOLS_VERSION ?= v0.19.0
+KUSTOMIZE_VERSION ?= v5.8.3
+HELM_DOCS_VERSION ?= v1.15.1
+CONTROLLER_TOOLS_VERSION ?= v0.23.0
 ENVTEST_VERSION ?= $(shell go list -m -f "{{ .Version }}" sigs.k8s.io/controller-runtime | awk -F'[v.]' '{printf "release-%d.%d", $$2, $$3}')
 GOTESTSUM_VERSION ?= v1.13.0
-GOLANGCI_LINT_VERSION ?= v2.5.0
-OPERATOR_SDK_VERSION ?= v1.42.0
-GORELEASER_VERSION ?= v2.12.6
-YQ_VERSION ?= v4.52.2
+GOLANGCI_LINT_VERSION ?= v2.16.0
+OPERATOR_SDK_VERSION ?= v1.42.3
+GORELEASER_VERSION ?= v2.20.6
+YQ_VERSION ?= v4.55.1
 GOVULNCHECK_VERSION ?= latest
 
 .PHONY: kustomize

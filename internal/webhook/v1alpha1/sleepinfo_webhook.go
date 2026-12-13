@@ -41,10 +41,10 @@ func (v *customValidator) ValidateCreate(ctx context.Context, s *v1alpha1.SleepI
 }
 
 // ValidateUpdate implements webhook.Validator so a webhook will be registered for the type
-func (v *customValidator) ValidateUpdate(ctx context.Context, _, s *v1alpha1.SleepInfo) (admission.Warnings, error) {
-	sleepinfolog.Info("validate update", "name", s.Name, "namespace", s.Namespace)
+func (v *customValidator) ValidateUpdate(ctx context.Context, _, new *v1alpha1.SleepInfo) (admission.Warnings, error) {
+	sleepinfolog.Info("validate update", "name", new.Name, "namespace", new.Namespace)
 
-	return s.Validate(v.Client)
+	return new.Validate(v.Client)
 }
 
 // ValidateDelete implements webhook.Validator so a webhook will be registered for the type
