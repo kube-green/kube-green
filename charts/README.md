@@ -31,7 +31,7 @@ This example shows how to use this Helm Chart with ArgoCD.
 
 ### Configuration
 
-The following Application configuration can be used to deploy the helm chart using ArgoCD with a GitOps structure. Important parts of this are the `ServerSideApply` and `ignoreDifferences` configurations to have a clean Application state.
+The following Application configuration can be used to deploy the helm chart using ArgoCD with a GitOps structure. The important part of this is the `ServerSideApply` sync option, which keeps the Application state clean. Chart 0.7.1 and earlier also need the `ignoreDifferences` entry on the manager ClusterRole, because they render it with an empty `rules` list that the control plane then fills in.
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
@@ -66,8 +66,9 @@ spec:
        # Required for the CRD annotation
       - ServerSideApply=true
 
+  # Only needed for chart 0.7.1 and earlier, which render `rules: []` on the
+  # aggregated ClusterRole. Drop it once you run a later chart version.
   ignoreDifferences:
-  # Required because the control plane automatically fills in the rules
   - group: rbac.authorization.k8s.io
     kind: ClusterRole
     name: kube-green-manager-role
